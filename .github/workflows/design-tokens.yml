@@ -1,10 +1,10 @@
 name: Design tokens
 
-# 디자이너가 Figma Tokens Studio 에서 Push 하면 design-tokens 브랜치에 tokens.json 이
+# 디자이너가 Figma Tokens Studio 에서 Push 하면 design 브랜치에 tokens.json 이
 # 올라온다. 그걸 CSS 로 변환해 같은 브랜치에 커밋하고 dev 로 PR 을 연다.
 on:
   push:
-    branches: [design-tokens]
+    branches: [design]
     paths: ['tokens/tokens.json']
   workflow_dispatch:
 
@@ -55,7 +55,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # 이미 열린 PR 이 있으면 커밋만 얹히므로 새로 만들지 않는다
-          if [ -n "$(gh pr list --head design-tokens --base dev --state open --json number --jq '.[0].number')" ]; then
+          if [ -n "$(gh pr list --head design --base dev --state open --json number --jq '.[0].number')" ]; then
             echo "기존 PR 에 반영됨"
             exit 0
           fi
@@ -66,6 +66,6 @@ jobs:
             '- 출력: `src/styles/tokens.css`' \
             '' \
             '`src/styles/tokens.css` diff 로 어떤 색이 어떻게 바뀌었는지 확인하고 머지하세요.' > /tmp/pr-body.md
-          gh pr create --base dev --head design-tokens \
+          gh pr create --base dev --head design \
             --title "chore: 디자인 토큰 변경분 반영" \
             --body-file /tmp/pr-body.md
