@@ -124,6 +124,8 @@
   --sem-shadow-ambient: rgba(26, 26, 26, 0.06);
   --sem-shadow-key: rgba(26, 26, 26, 0.1);
   --sem-shadow-key-strong: rgba(26, 26, 26, 0.14);
+  --sem-glass-tint: rgba(255, 255, 255, 0.3);
+  --sem-glass-highlight: rgba(255, 255, 255, 0.8);
 }
 
 /* 다크모드는 아직 쓰지 않는다. data-theme 이 붙기 전까지 이 블록은 적용되지 않는다. */
@@ -178,6 +180,8 @@
   --sem-shadow-ambient: rgba(0, 0, 0, 0);
   --sem-shadow-key: rgba(0, 0, 0, 0);
   --sem-shadow-key-strong: rgba(0, 0, 0, 0);
+  --sem-glass-tint: rgba(51, 51, 51, 0.3);
+  --sem-glass-highlight: rgba(255, 255, 255, 0.3);
 }
 
 @theme inline {
@@ -237,6 +241,8 @@
   --color-shadow-ambient: var(--sem-shadow-ambient);
   --color-shadow-key: var(--sem-shadow-key);
   --color-shadow-key-strong: var(--sem-shadow-key-strong);
+  --color-glass-tint: var(--sem-glass-tint);
+  --color-glass-highlight: var(--sem-glass-highlight);
 }
 
 @theme {
